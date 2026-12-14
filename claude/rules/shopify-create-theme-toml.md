@@ -19,7 +19,7 @@ At the start of any task in a Shopify theme repo or folder (a folder containing 
 3. Find the store domain from the repo, not memory: other tomls in sibling client folders, `.shopify/`, `launch.json`, the git remote or folder name, or `shopify theme list`. If you can't determine it with confidence, ask the user for it. Never guess a store.
 4. Do not put a `theme = "<id>"` line in `[environments.default]`. A default theme id that is the live theme is how a preview went live (see `shopify-never-touch-live-theme`). Pass `--theme <id>` explicitly on every command instead. Only add a `theme` to an environment if it names a development or unpublished theme, and name that environment for its purpose (for example `[environments.preview]`).
 5. Never commit a toml that targets the live theme as the default. If an existing toml's default points at the live theme, tell the user rather than editing it unasked.
-6. Tell the user you created the file and where. Follow the `ask-before-extra-work` rule: don't change or delete an existing toml unless asked.
+6. Tell the user you created the file and where. Don't change or delete an existing toml unless asked.
 
 ## Example
 

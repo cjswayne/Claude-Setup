@@ -274,6 +274,7 @@ Concrete patterns from the existing codebase that all new code must match. Each 
 - Shopify-related steps must specify MCP tool usage.
 - Use `sequentialthinking` for non-trivial logic design within the plan body.
 - Never embed open questions or unknowns in the plan -- those should have been resolved in Phase 1.
+- **Paid eval or test runs**: For any step that spends money on model or eval runs, the plan must (1) list every concurrency, parallelism and batch setting the command actually uses, read from the runner and suite code, including suites the command runs that the plan is not changing (a gate that reruns a second suite counts), and set or justify each one; (2) run a small, case-filtered trial run first, and compare its cost per trial with earlier runs in the ledger, whenever the test data, fixtures, replay data, scoring or eval version changed since the last good run, including changes brought in by merges; (3) include a stop rule for harness failures, not only a dollar cap: stop and report on rate-limit errors (for example 429 storms), judge or grader errors, missing dependencies or schema errors, so a run that cannot produce a valid reading is not paid to completion.
 
 ### Phase 4: Audit via plan-reviewer (first draft)
 
@@ -339,6 +340,7 @@ Before considering the plan complete, verify:
 - [ ] Every implementing phase in a multi-phase plan is followed by an independent `verifier` gate that re-runs concrete build/test commands, plus a reusable debugger `Agent(...)` block (with a `<GATE_FAILURE_DETAILS>` placeholder) defining the FAIL → fix → re-check loop
 - [ ] Subagent assignments are correct per the delegation table
 - [ ] Shopify steps specify MCP tool usage
+- [ ] Paid eval steps list every concurrency setting the command uses (all suites it runs), start with a small trial run when test data or the eval version changed, and stop on rate limits or grader errors, not only a dollar cap
 - [ ] A verifier step exists at the end
 - [ ] Test-runner steps follow implementation steps
 - [ ] `/plan-reviewer` was run on the **first draft** after save, and re-run after material revisions
